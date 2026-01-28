@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard</title>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Remix Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <nav id="sidebar" class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <i class="ri-dashboard-line"></i>
+                    <span>DashUI</span>
+                </div>
+                <button id="sidebar-toggle" class="sidebar-toggle-btn">
+                    <i class="ri-menu-fold-line"></i>
+                </button>
+            </div>
+
+            <ul class="sidebar-menu">
+                <li class="menu-item active">
+                    <a href="#">
+                        <i class="ri-layout-grid-line"></i>
+                        <span>Dashboard</span>
+                    </a>
+                </li>
+                <li class="menu-item">
+                    <a href="#">
+                        <i class="ri-user-line"></i>
+                        <span>Users</span>
+                    </a>
+                </li>
+                <li class="menu-item">
+                    <a href="#">
+                        <i class="ri-shopping-bag-3-line"></i>
+                        <span>Orders</span>
+                    </a>
+                </li>
+                <li class="menu-item">
+                    <a href="#">
+                        <i class="ri-price-tag-3-line"></i>
+                        <span>Products</span>
+                    </a>
+                </li>
+                <li class="menu-item">
+                    <a href="#">
+                        <i class="ri-settings-4-line"></i>
+                        <span>Settings</span>
+                    </a>
+                </li>
+            </ul>
+
+            <div class="sidebar-footer">
+                <div class="user-profile-mini">
+                    <img src="https://ui-avatars.com/api/?name=Admin+User&background=random" alt="Admin" class="avatar">
+                    <div class="user-info">
+                        <span class="name">Admin User</span>
+                        <span class="role">Administrator</span>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Topbar -->
+            <header id="topbar" class="topbar">
+                <div class="mobile-toggle">
+                    <button id="mobile-sidebar-toggle">
+                        <i class="ri-menu-line"></i>
+                    </button>
+                </div>
+
+                <div class="search-bar">
+                    <i class="ri-search-line"></i>
+                    <input type="text" placeholder="Search...">
+                </div>
+
+                <div class="topbar-actions">
+                    <button class="theme-toggle" id="theme-toggle" title="Toggle Theme">
+                        <i class="ri-moon-line"></i>
+                    </button>
+
+                    <div class="notification-wrapper">
+                        <button class="notification-btn">
+                            <i class="ri-notification-3-line"></i>
+                            <span class="badge">3</span>
+                        </button>
+                    </div>
+
+                    <div class="user-profile">
+                        <img src="https://ui-avatars.com/api/?name=Admin+User&background=random" alt="Admin"
+                            class="avatar">
+                    </div>
+                </div>
+            </header>
+
+            <!-- Dashboard Content -->
+            <div class="dashboard-container">
+                <div class="dashboard-header">
+                    <h1>Dashboard Overview</h1>
+                    <button class="btn-primary" id="refresh-data">
+                        <i class="ri-refresh-line"></i> Refresh Data
+                    </button>
+                </div>
+
+                <!-- KPI Cards -->
+                <div class="kpi-grid">
+                    <div class="kpi-card">
+                        <div class="card-icon blue">
+                            <i class="ri-money-dollar-circle-line"></i>
+                        </div>
+                        <div class="card-info">
+                            <h3>Total Revenue</h3>
+                            <p class="value" id="kpi-revenue">$0</p>
+                            <span class="trend positive"><i class="ri-arrow-up-line"></i> +12.5%</span>
+                        </div>
+                    </div>
+
+                    <div class="kpi-card">
+                        <div class="card-icon purple">
+                            <i class="ri-shopping-cart-2-line"></i>
+                        </div>
+                        <div class="card-info">
+                            <h3>Total Orders</h3>
+                            <p class="value" id="kpi-orders">0</p>
+                            <span class="trend positive"><i class="ri-arrow-up-line"></i> +5.2%</span>
+                        </div>
+                    </div>
+
+                    <div class="kpi-card">
+                        <div class="card-icon orange">
+                            <i class="ri-group-line"></i>
+                        </div>
+                        <div class="card-info">
+                            <h3>Total Users</h3>
+                            <p class="value" id="kpi-users">0</p>
+                            <span class="trend negative"><i class="ri-arrow-down-line"></i> -1.1%</span>
+                        </div>
+                    </div>
+
+                    <div class="kpi-card">
+                        <div class="card-icon green">
+                            <i class="ri-focus-2-line"></i>
+                        </div>
+                        <div class="card-info">
+                            <h3>Conversion Rate</h3>
+                            <p class="value" id="kpi-conversion">0%</p>
+                            <span class="trend positive"><i class="ri-arrow-up-line"></i> +2.4%</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="content-grid">
+                    <!-- Chart Section -->
+                    <div class="card chart-section">
+                        <div class="card-header">
+                            <h2>Revenue Analytics</h2>
+                            <div class="card-actions">
+                                <select class="chart-filter">
+                                    <option>This Week</option>
+                                    <option>This Month</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="chart-container">
+                            <canvas id="revenueChart"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- Activity List -->
+                    <div class="card activity-section">
+                        <div class="card-header">
+                            <h2>Recent Activity</h2>
+                        </div>
+                        <ul class="activity-list" id="activity-list">
+                            <!-- JS will populate this -->
+                            <li class="activity-item">
+                                <div class="activity-icon warning"><i class="ri-error-warning-line"></i></div>
+                                <div class="activity-text">
+                                    <p><strong>System Alert</strong>: Server load high</p>
+                                    <span class="time">Just now</span>
+                                </div>
+                            </li>
+                            <li class="activity-item">
+                                <div class="activity-icon success"><i class="ri-check-double-line"></i></div>
+                                <div class="activity-text">
+                                    <p><strong>Order #1024</strong> completed</p>
+                                    <span class="time">5 mins ago</span>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Recent Orders Table -->
+                <div class="card table-section">
+                    <div class="card-header">
+                        <h2>Recent Orders</h2>
+                        <div class="table-actions">
+                            <input type="text" id="table-search" placeholder="Search orders...">
+                            <div class="sort-actions">
+                                <button class="btn-icon" id="sort-amount" title="Sort by Amount"><i
+                                        class="ri-sort-asc"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="recent-orders-table" id="orders-table">
+                            <thead>
+                                <tr>
+                                    <th>Order ID</th>
+                                    <th>Customer</th>
+                                    <th>Product</th>
+                                    <th>Date</th>
+                                    <th>Amount</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- JS Populated -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
